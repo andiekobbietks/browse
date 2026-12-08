@@ -18,7 +18,7 @@ export const DISPLAY = process.env.DISPLAY ?? ":99"
 export type User = {
   readonly name: string
   readonly home: string
-  /** The relay's port for this install (OPENCODE_BROWSER_PORT; 19988 by default). */
+  /** The relay's port for this install (DEEP_RESEARCH_BROWSER_PORT; 19988 by default). */
   readonly port: number
   /** Chrome's --remote-debugging-port for this user's browser (harness only). */
   readonly debugPort: number
@@ -51,7 +51,7 @@ export function user(name: string, options: { port?: number; debugPort?: number;
 
 /** The environment a command of this user runs with: its HOME and XDG folders, its relay port, no update check noise. */
 export function userEnv(u: User, extra: NodeJS.ProcessEnv = {}): NodeJS.ProcessEnv {
-  const { OPENCODE_BROWSER_HOME: _home, XDG_CONFIG_HOME: _config, XDG_DATA_HOME: _data, XDG_STATE_HOME: _state, XDG_CACHE_HOME: _cache, XDG_BIN_HOME: _bin, ...base } = process.env
+  const { DEEP_RESEARCH_BROWSER_HOME: _home, XDG_CONFIG_HOME: _config, XDG_DATA_HOME: _data, XDG_STATE_HOME: _state, XDG_CACHE_HOME: _cache, XDG_BIN_HOME: _bin, ...base } = process.env
   return {
     ...base,
     HOME: u.home,
@@ -61,8 +61,8 @@ export function userEnv(u: User, extra: NodeJS.ProcessEnv = {}): NodeJS.ProcessE
     XDG_CACHE_HOME: path.join(u.home, ".cache"),
     XDG_BIN_HOME: path.join(u.home, ".local/bin"),
     DISPLAY,
-    OPENCODE_BROWSER_PORT: String(u.port),
-    OPENCODE_BROWSER_UPDATE_CHECK: process.env.OPENCODE_BROWSER_UPDATE_CHECK ?? "0",
+    DEEP_RESEARCH_BROWSER_PORT: String(u.port),
+    DEEP_RESEARCH_BROWSER_UPDATE_CHECK: process.env.DEEP_RESEARCH_BROWSER_UPDATE_CHECK ?? "0",
     ...extra,
   }
 }

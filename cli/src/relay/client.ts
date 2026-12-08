@@ -58,7 +58,7 @@ import {
  * the relay's own error message as the top-level message.
  */
 
-export const portConfig = Config.Int("OPENCODE_BROWSER_PORT").pipe(Config.withDefault(defaultPort))
+export const portConfig = Config.Int("DEEP_RESEARCH_BROWSER_PORT").pipe(Config.withDefault(defaultPort))
 
 /**
  * Extra `chrome-extension://<id>` origins to allowlist for the extension
@@ -66,7 +66,7 @@ export const portConfig = Config.Int("OPENCODE_BROWSER_PORT").pipe(Config.withDe
  * installs whose path-derived id cannot match the relay's bundled path. Parsed
  * by `parseAdditionalExtensionOrigins`.
  */
-export const extensionOriginsConfig = Config.String("OPENCODE_BROWSER_EXTENSION_ORIGINS").pipe(Config.withDefault(""))
+export const extensionOriginsConfig = Config.String("DEEP_RESEARCH_BROWSER_EXTENSION_ORIGINS").pipe(Config.withDefault(""))
 
 export const endpointForPort = (port: number): string => `http://127.0.0.1:${port}`
 
@@ -177,7 +177,7 @@ export const make = Effect.fn("RelayClient.make")(function* (options?: {
 }) {
   const port = yield* portConfig.pipe(
     Effect.mapError((cause) => new RelayConfigInvalid({
-      message: `Invalid OPENCODE_BROWSER_PORT configuration: ${cause.message}`,
+      message: `Invalid DEEP_RESEARCH_BROWSER_PORT configuration: ${cause.message}`,
       cause,
     })),
   )
@@ -381,7 +381,7 @@ export const layerFetch: Layer.Layer<Service, RelayConfigInvalid> = layer.pipe(L
  * the servers it swaps on an update, so the session and its tabs survive), else this process.
  */
 function mcpClientPid(): number {
-  const shim = Number(process.env.OPENCODE_BROWSER_CLIENT_PID)
+  const shim = Number(process.env.DEEP_RESEARCH_BROWSER_CLIENT_PID)
   return Number.isSafeInteger(shim) && shim > 1 && shim === process.ppid ? shim : process.pid
 }
 

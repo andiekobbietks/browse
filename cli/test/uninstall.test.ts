@@ -15,7 +15,7 @@ const secretJson = () => `${JSON.stringify({ version: 1, name: "prod", value: se
 const leaked = ({ stdout, stderr }: { stdout: string; stderr: string }) => `${stdout}${stderr}`.includes(secretValue)
 
 /**
- * A child environment built from scratch: a host OPENCODE_BROWSER_PACKAGE makes uninstall run `npm uninstall -g`, and host
+ * A child environment built from scratch: a host DEEP_RESEARCH_BROWSER_PACKAGE makes uninstall run `npm uninstall -g`, and host
  * agent config variables (CLAUDE_CONFIG_DIR, OPENCODE_CONFIG_DIR, ...) would point it at real agent configs. Only PATH and
  * the Windows essentials Bun needs come from the host.
  */
@@ -34,10 +34,10 @@ function isolatedEnv(home: string, port: number, browseHome = true): NodeJS.Proc
     XDG_BIN_HOME: path.join(home, "xdg-bin"),
     CLAUDE_CONFIG_DIR: path.join(home, "claude"),
     OPENCODE_CONFIG_DIR: path.join(home, "opencode"),
-    OPENCODE_BROWSER_PORT: String(port),
-    OPENCODE_BROWSER_UPDATE_CHECK: "0",
+    DEEP_RESEARCH_BROWSER_PORT: String(port),
+    DEEP_RESEARCH_BROWSER_UPDATE_CHECK: "0",
   }
-  if (browseHome) env.OPENCODE_BROWSER_HOME = path.join(home, "data")
+  if (browseHome) env.DEEP_RESEARCH_BROWSER_HOME = path.join(home, "data")
   if (process.platform === "win32") {
     for (const key of ["SystemRoot", "ComSpec", "TEMP", "TMP"]) {
       const value = process.env[key]
@@ -59,7 +59,7 @@ test.skipIf(legacyHost)("uninstall stops its managed relay before removing its d
   const port = await freePort(), url = `http://127.0.0.1:${port}/version`
   const env = isolatedEnv(home, port)
   const cli = [process.execPath, path.join(import.meta.dir, "../src/main.ts")]
-  const relay = Bun.spawn([...cli, "serve"], { env: { ...env, OPENCODE_BROWSER_MANAGED_RELAY: "1" }, stdout: "ignore", stderr: "ignore" })
+  const relay = Bun.spawn([...cli, "serve"], { env: { ...env, DEEP_RESEARCH_BROWSER_MANAGED_RELAY: "1" }, stdout: "ignore", stderr: "ignore" })
   const ready = () => fetch(url).then(r => r.ok, () => false)
   try {
     for (let n = 0; n < 100 && !await ready(); n++) await Bun.sleep(50)
@@ -120,7 +120,7 @@ test.skipIf(legacyHost)("uninstall's confirmation names both stored secret profi
   }
 }, 25_000)
 
-// paths.ts dataRoot(): OPENCODE_BROWSER_HOME when set, else $XDG_DATA_HOME/browse, so an everyday install lands in xdg-data.
+// paths.ts dataRoot(): DEEP_RESEARCH_BROWSER_HOME when set, else $XDG_DATA_HOME/browse, so an everyday install lands in xdg-data.
 test.skipIf(legacyHost)("uninstall asks before deleting site secrets at the XDG data root", async () => {
   const home = mkdtempSync(path.join(tmpdir(), "browse-uninstall-site-secrets-"))
   const data = path.join(home, "xdg-data", "browse"), siteSecrets = path.join(data, "site-secrets"), secret = path.join(siteSecrets, "prod.json")

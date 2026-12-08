@@ -38,7 +38,7 @@ import {
   type Handshake,
 } from "./wire"
 
-declare const __OPENCODE_BROWSER_BUILD__: string
+declare const __DEEP_RESEARCH_BROWSER_BUILD__: string
 
 export function createRelayHandshake(deps: {
   readonly log: AgentRelayLog
@@ -176,7 +176,7 @@ export function createRelayHandshake(deps: {
         method: "hello",
         params: {
           version: chrome.runtime.getManifest().version,
-          build: __OPENCODE_BROWSER_BUILD__,
+          build: __DEEP_RESEARCH_BROWSER_BUILD__,
           protocolVersion: extensionProtocolVersion,
           profileId: profile.id,
           profileName: profile.name ?? "browse",

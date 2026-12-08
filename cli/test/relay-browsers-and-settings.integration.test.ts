@@ -23,7 +23,7 @@ let base = ""
 let token = ""
 
 beforeAll(async () => {
-  const started = await startRelay(home, { OPENCODE_BROWSER_STORE_ID: "b".repeat(32) })
+  const started = await startRelay(home, { DEEP_RESEARCH_BROWSER_STORE_ID: "b".repeat(32) })
   relay = started.child
   port = started.port
   base = `http://127.0.0.1:${port}`
@@ -162,7 +162,7 @@ describe("several browsers", () => {
       b.close()
       expect(await until(() => b!.closeCode !== undefined)).toBe(true)
       const cli = spawnSync(process.execPath, [path.join(import.meta.dir, "../src/main.ts"), "execute", "--session", id, "return 1"], {
-        env: { PATH: process.env.PATH, HOME: multiHome, OPENCODE_BROWSER_HOME: multiHome, OPENCODE_BROWSER_PORT: String(multi!.port), OPENCODE_BROWSER_UPDATE_CHECK: "0" },
+        env: { PATH: process.env.PATH, HOME: multiHome, DEEP_RESEARCH_BROWSER_HOME: multiHome, DEEP_RESEARCH_BROWSER_PORT: String(multi!.port), DEEP_RESEARCH_BROWSER_UPDATE_CHECK: "0" },
         encoding: "utf8", timeout: 10_000,
       })
       expect(cli.status).toBe(4)
@@ -305,7 +305,7 @@ describe.skipIf(lanAddress === undefined)("a browser on another computer (hostna
 describe("sessions of MCP servers that went away", () => {
   test("an implicit session is deleted once its MCP server has been gone for the grace period; a named one stays", async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "browse-orphans-"))
-    const started = await startRelay(root, { OPENCODE_BROWSER_CLIENT_GONE_GRACE_MS: "1000" })
+    const started = await startRelay(root, { DEEP_RESEARCH_BROWSER_CLIENT_GONE_GRACE_MS: "1000" })
     try {
       expect(await new FakeExtension(root, started.port).pair()).toBe(true)
       const client = spawn(process.execPath, ["-e", "setTimeout(() => {}, 60_000)"], { stdio: "ignore" })
@@ -380,7 +380,7 @@ describe("settings from the extension", () => {
 
   test("environment variables override the settings, and the relay reports them", async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "browse-relay-env-"))
-    const started = await startRelay(root, { OPENCODE_BROWSER_GHOST_CURSOR: "1", OPENCODE_BROWSER_HUMAN_INPUT: "0", OPENCODE_BROWSER_AGENT_WINDOW: "separate" })
+    const started = await startRelay(root, { DEEP_RESEARCH_BROWSER_GHOST_CURSOR: "1", DEEP_RESEARCH_BROWSER_HUMAN_INPUT: "0", DEEP_RESEARCH_BROWSER_AGENT_WINDOW: "separate" })
     try {
       const scene = await settingsScene({ relayPort: started.port, relayToken: started.token, code: root, tabId: 91, settings: { cursor: "off", humanInput: "on" } })
       expect(await until(() => scene.overrides().length === 1)).toBe(true)
@@ -424,7 +424,7 @@ describe("the settings tool's relay API", () => {
     expect(got.status).toBe(200)
     expect(got.body.settings.grouping).toMatchObject({ value: "session", effective: "session", allowed: ["shared", "session", "none"] })
     expect(got.body.settings.cursor.overriddenBy).toBeUndefined()
-    expect(got.body.note).toContain("OPENCODE_BROWSER_ALLOW_NODE")
+    expect(got.body.note).toContain("DEEP_RESEARCH_BROWSER_ALLOW_NODE")
 
     const set = await settingsRequest(base, token, { grouping: "shared", cursor: "always", idleMinutes: "never", humanInput: "on" })
     expect(set.status).toBe(200)
@@ -445,7 +445,7 @@ describe("the settings tool's relay API", () => {
       [{ idleMinutes: 45 }, "idleMinutes must be one of 10, 30, 60, never"],
       [{ cursor: true }, "cursor must be one of off, always"],
       [{ colour: "blue" }, "Unknown setting \"colour\""],
-      [{ OPENCODE_BROWSER_ALLOW_NODE: "1" }, "security switches"],
+      [{ DEEP_RESEARCH_BROWSER_ALLOW_NODE: "1" }, "security switches"],
       [{ grouping: "none", allowAllCookies: true }, "security switches"],
       [{}, "Nothing to change"],
     ] as const) {
@@ -473,20 +473,20 @@ describe("the settings tool's relay API", () => {
 
   test("a setting an environment variable fixes is reported, and not written", async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "browse-relay-settings-env-"))
-    const started = await startRelay(root, { OPENCODE_BROWSER_GHOST_CURSOR: "0", OPENCODE_BROWSER_AGENT_WINDOW: "separate" })
+    const started = await startRelay(root, { DEEP_RESEARCH_BROWSER_GHOST_CURSOR: "0", DEEP_RESEARCH_BROWSER_AGENT_WINDOW: "separate" })
     try {
       const { extension, sets } = settingsExtension(root, started.port)
       expect(await extension.pair()).toBe(true)
       const relayBase = `http://127.0.0.1:${started.port}`
       const got = await settingsRequest(relayBase, started.token)
-      expect(got.body.settings.cursor).toMatchObject({ value: "off", effective: "off", overriddenBy: "OPENCODE_BROWSER_GHOST_CURSOR" })
-      expect(got.body.settings.window).toMatchObject({ value: "current", effective: "separate", overriddenBy: "OPENCODE_BROWSER_AGENT_WINDOW" })
+      expect(got.body.settings.cursor).toMatchObject({ value: "off", effective: "off", overriddenBy: "DEEP_RESEARCH_BROWSER_GHOST_CURSOR" })
+      expect(got.body.settings.window).toMatchObject({ value: "current", effective: "separate", overriddenBy: "DEEP_RESEARCH_BROWSER_AGENT_WINDOW" })
       expect(got.body.settings.humanInput.overriddenBy).toBeUndefined()
       const set = await settingsRequest(relayBase, started.token, { cursor: "always", grouping: "none" })
       expect(set.status).toBe(200)
       expect(sets()).toEqual([{ grouping: "none" }])
-      expect(set.body.overridden).toEqual([{ key: "cursor", requested: "always", variable: "OPENCODE_BROWSER_GHOST_CURSOR", effective: "off" }])
-      expect(set.body.message).toContain("Not changed: cursor is fixed to off by OPENCODE_BROWSER_GHOST_CURSOR")
+      expect(set.body.overridden).toEqual([{ key: "cursor", requested: "always", variable: "DEEP_RESEARCH_BROWSER_GHOST_CURSOR", effective: "off" }])
+      expect(set.body.message).toContain("Not changed: cursor is fixed to off by DEEP_RESEARCH_BROWSER_GHOST_CURSOR")
       expect(set.body.message).toContain("relay restart")
       extension.close()
     } finally {

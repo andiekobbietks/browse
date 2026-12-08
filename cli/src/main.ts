@@ -8,7 +8,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { legacyRoots } from "./setup/legacy.ts"
 
-const embeddedVersion = globalThis.__OPENCODE_BROWSER_VERSION__
+const embeddedVersion = globalThis.__DEEP_RESEARCH_BROWSER_VERSION__
 const setupCommands = new Set(["install", "uninstall", "extension", "pair", "set"])
 const command = process.argv[2]
 const args = process.argv.slice(3)
@@ -24,7 +24,7 @@ const preCliHelp = askedForHelp && (command === "update" || (command !== undefin
 
 // Earlier layouts (~/.browse, and the old opencode-browser data root) move to the XDG folders on the first run.
 // opencode briefly shows the update, and no other command pays for the import.
-if (command !== "--version" && command !== "-v" && !askedForHelp && !process.env.OPENCODE_BROWSER_HOME &&
+if (command !== "--version" && command !== "-v" && !askedForHelp && !process.env.DEEP_RESEARCH_BROWSER_HOME &&
   legacyRoots().some((root) => fs.existsSync(root))) {
   try {
     const { migrateLegacy } = await import("./setup/migrate.ts")
@@ -37,7 +37,7 @@ if (command !== "--version" && command !== "-v" && !askedForHelp && !process.env
 if (command === "--version" || command === "-v") {
   const opencodeBrowserVersion = embeddedVersion ?? (await import("./version.ts")).opencodeBrowserVersion
   process.stdout.write(`${opencodeBrowserVersion}\n`)
-} else if (command === "mcp" && process.env.OPENCODE_BROWSER_MCP_DIRECT !== "1" && (await import("./mcp/supervisor.ts")).supervisesMcp()) {
+} else if (command === "mcp" && process.env.DEEP_RESEARCH_BROWSER_MCP_DIRECT !== "1" && (await import("./mcp/supervisor.ts")).supervisesMcp()) {
   // An installed binary or npm global package: supervise the server so updates swap it (mcp/supervisor.ts).
   const { runBinaryMcp } = await import("./mcp/supervisor.ts")
   await runBinaryMcp(process.argv.slice(3))

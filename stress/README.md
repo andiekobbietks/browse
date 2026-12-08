@@ -92,7 +92,7 @@ of measurements; fds and tabs after a 5-minute run warm-up), every tab a session
 tracked for idle cleanup throughout, and no leaked tabs after the run (neither held by a session nor a window's active
 tab).
 
-`toolbar-stop` clicks through a test hook the extension has only when built with `OPENCODE_BROWSER_TEST_HOOKS=1`
+`toolbar-stop` clicks through a test hook the extension has only when built with `DEEP_RESEARCH_BROWSER_TEST_HOOKS=1`
 (`exe/deploy.sh` builds it that way; release builds compile the hook out). It lives in the service worker's globals,
 which the harness reaches over the debugging port; pages can't.
 
@@ -171,9 +171,9 @@ node stress/stealth/run.ts --sites-file my-sites.json --out /tmp/stealth-run
 ```
 
 It drives browse the way an agent does, through the MCP server (`session_new`, then `execute` with `page.mouse`,
-`page.click` and `page.keyboard`, so human-like input applies), against whichever relay `OPENCODE_BROWSER_HOME` and
-`OPENCODE_BROWSER_PORT` select. Prefer a separate browser profile paired to its own relay (a different
-`OPENCODE_BROWSER_HOME` and `OPENCODE_BROWSER_PORT`) over your everyday one, and note the browser version, macOS
+`page.click` and `page.keyboard`, so human-like input applies), against whichever relay `DEEP_RESEARCH_BROWSER_HOME` and
+`DEEP_RESEARCH_BROWSER_PORT` select. Prefer a separate browser profile paired to its own relay (a different
+`DEEP_RESEARCH_BROWSER_HOME` and `DEEP_RESEARCH_BROWSER_PORT`) over your everyday one, and note the browser version, macOS
 version and network. Report a clean-profile run and a warm-profile run separately: clearance cookies change verdicts.
 
 - **Local probe** (`stress/stealth/probe.html` and `snapshot.js`, served on `127.0.0.1`): records, while browse moves,

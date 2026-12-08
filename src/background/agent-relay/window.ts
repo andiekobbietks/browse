@@ -4,7 +4,7 @@ import { AGENT_WINDOW_KEY as PLACEMENT_KEY } from "../../shared/protocol"
 // Where agents' new tabs open. By default ("current") in the window the user last focused, in the background
 // (`active: false`), where the session's tab group keeps them collapsed at the start of the tab strip
 // (agent-groups.ts). The status page offers "separate" instead: one window of the agents' own, created unfocused and
-// placed beside the user's window. The relay can override the setting per tab (OPENCODE_BROWSER_AGENT_WINDOW).
+// placed beside the user's window. The relay can override the setting per tab (DEEP_RESEARCH_BROWSER_AGENT_WINDOW).
 // Changing it affects new tabs only. Tabs the user lends agents stay where they are.
 //
 // Nothing here focuses a window: chrome.windows.create with `focused: false` shows the window inactive, and new tabs

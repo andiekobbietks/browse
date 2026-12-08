@@ -174,7 +174,7 @@ export type MigrationResult = { moved: number; rewritten: number; removed: strin
 /** Idempotent, never throws: migration must not stop browse from starting. */
 export function migrateLegacy(home = os.homedir()): MigrationResult {
   const result: MigrationResult = { moved: 0, rewritten: 0, removed: [] }
-  if (process.env.OPENCODE_BROWSER_HOME) return result
+  if (process.env.DEEP_RESEARCH_BROWSER_HOME) return result
   const roots = legacyRoots(home)
   for (const root of roots) {
     if (!fs.existsSync(root)) continue

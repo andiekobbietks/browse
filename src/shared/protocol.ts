@@ -28,7 +28,7 @@ export type AgentRelayState = {
   tabs: { tabId: number; status?: PageStatus }[]
   /** A newer browse on the clone's remote branch, as the relay's update check found it, and the command to update. */
   update?: AgentRelayUpdate
-  /** Settings the connected relay's environment variables fix (OPENCODE_BROWSER_AGENT_WINDOW, …). */
+  /** Settings the connected relay's environment variables fix (DEEP_RESEARCH_BROWSER_AGENT_WINDOW, …). */
   overrides?: RelayOverrides
   /** How the connected relay's install updates (cli/src/auto-update.ts), as it reported it in `relay.settings`. */
   autoUpdate?: RelayAutoUpdate

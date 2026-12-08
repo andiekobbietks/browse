@@ -26,9 +26,9 @@ function runtime(root: string) {
 const env = (home: string, port: number): NodeJS.ProcessEnv => ({
   ...process.env,
   HOME: home,
-  OPENCODE_BROWSER_HOME: home,
-  OPENCODE_BROWSER_PORT: String(port),
-  OPENCODE_BROWSER_UPDATE_CHECK: "0",
+  DEEP_RESEARCH_BROWSER_HOME: home,
+  DEEP_RESEARCH_BROWSER_PORT: String(port),
+  DEEP_RESEARCH_BROWSER_UPDATE_CHECK: "0",
 })
 
 async function startRelay(entry: string, home: string, port: number): Promise<ChildProcess> {

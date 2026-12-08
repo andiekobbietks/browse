@@ -54,7 +54,7 @@ import { TabCleanup } from "./tab-cleanup"
 
 export type { AgentBadge }
 
-declare const __OPENCODE_BROWSER_BUILD__: string
+declare const __DEEP_RESEARCH_BROWSER_BUILD__: string
 
 export function createAgentRelay(input: { changed: (state: AgentRelayState) => void; badgesChanged: () => void }) {
   const log = createAgentRelayLog()
@@ -101,7 +101,7 @@ export function createAgentRelay(input: { changed: (state: AgentRelayState) => v
   const reloadCheckout = async (reason: string, mine: number) => {
     if (chrome.runtime.id !== unpackedExtensionId || !reason.startsWith(checkoutReloadPrefix)) return
     const build = reason.slice(checkoutReloadPrefix.length)
-    if (!(Date.parse(build) > Date.parse(__OPENCODE_BROWSER_BUILD__))) return
+    if (!(Date.parse(build) > Date.parse(__DEEP_RESEARCH_BROWSER_BUILD__))) return
     const file = await fetch(chrome.runtime.getURL("build.json"), { cache: "no-store" })
     if (!file.ok || (await file.json()).build !== build) return
     const key = "agentRelayReloadBuild"

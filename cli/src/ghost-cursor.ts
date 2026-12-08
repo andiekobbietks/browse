@@ -66,7 +66,7 @@ type SendDebuggerCommand = (command: {
 
 /**
  * The relay's ghost cursor, per tab. It is off unless the default says so (`shownByDefault`: the status page's
- * "Agent cursor" setting or OPENCODE_BROWSER_GHOST_CURSOR outside recordings, a recording's cursor: true on a recorded
+ * "Agent cursor" setting or DEEP_RESEARCH_BROWSER_GHOST_CURSOR outside recordings, a recording's cursor: true on a recorded
  * tab), or the agent calls showGhostCursor(). While it is off the relay sends
  * nothing to the page for it. While it is on it runs in an isolated world (Page.createIsolatedWorld, which
  * returns the same world for the same name until the document changes), so the page's own scripts can't see

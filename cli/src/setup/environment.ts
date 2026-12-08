@@ -67,7 +67,7 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 /** This package's root: dist/cli.mjs when published, src/setup/* from source. */
 export const packageRoot = path.basename(here) === "setup" ? path.dirname(path.dirname(here)) : path.dirname(here)
 /** Running from a source checkout without a package to install: the MCP server runs main.ts in place with bun. */
-export const fromSource = existsSync(path.join(packageRoot, "src", "main.ts")) && !process.env.OPENCODE_BROWSER_PACKAGE
+export const fromSource = existsSync(path.join(packageRoot, "src", "main.ts")) && !process.env.DEEP_RESEARCH_BROWSER_PACKAGE
 /** From a checkout, the extension folder users load unpacked (dist/) and its source (public/, copied into dist/ by every build). */
 export const checkoutExtensionDirs = (() => {
   const repo = path.dirname(packageRoot)

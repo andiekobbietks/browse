@@ -130,7 +130,7 @@ function mergedMcpServer(existing: Servers[string] | undefined, command: string[
     typeof existing?.environment === "object" && existing.environment !== null && !Array.isArray(existing.environment)
       ? existing.environment
       : {}
-  return { ...existing, type: "local", command, environment: { ...environment, OPENCODE_BROWSER_RUNTIME: runtime } }
+  return { ...existing, type: "local", command, environment: { ...environment, DEEP_RESEARCH_BROWSER_RUNTIME: runtime } }
 }
 
 /** Writes (or updates) the browse MCP server so it runs the installed runtime, keeping the user's settings. */
@@ -216,7 +216,7 @@ export async function installRuntime(): Promise<{ entry: string; version: string
     if (!existsSync(bundle)) fail("Build the CLI first: `bun run build` in cli/ (or `bun run setup` at the top).")
     return { entry: bundle, version: opencodeBrowserVersion, spawnEntry: bundle }
   }
-  const spec = process.env.OPENCODE_BROWSER_PACKAGE
+  const spec = process.env.DEEP_RESEARCH_BROWSER_PACKAGE
   const globalRoot = await npmGlobalRoot()
   const at = (...parts: string[]) => (globalRoot ? path.join(globalRoot, ...parts) : undefined)
   const globalPackage = at("@opencode", "browse")

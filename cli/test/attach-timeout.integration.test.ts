@@ -20,9 +20,9 @@ let token = ""
 beforeAll(async () => {
   // The harness gives every relay its own temp HOME and an ephemeral port (`freePort`), never 19988.
   const started = await startRelay(home, {
-    OPENCODE_BROWSER_MANAGED_RELAY: "1",
-    OPENCODE_BROWSER_ATTACH_TIMEOUT_MS: "200",
-    OPENCODE_BROWSER_RESTART_TIMEOUT_MS: "1000",
+    DEEP_RESEARCH_BROWSER_MANAGED_RELAY: "1",
+    DEEP_RESEARCH_BROWSER_ATTACH_TIMEOUT_MS: "200",
+    DEEP_RESEARCH_BROWSER_RESTART_TIMEOUT_MS: "1000",
   })
   relay = started.child
   port = started.port

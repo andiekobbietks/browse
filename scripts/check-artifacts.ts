@@ -25,10 +25,10 @@ const TEST_ONLY_MARKERS = [
   "@vite/client",
   "import.meta.hot",
   "__vite_ping",
-  "OPENCODE_BROWSER_TEST",
-  "__OPENCODE_BROWSER_TEST",
+  "DEEP_RESEARCH_BROWSER_TEST",
+  "__DEEP_RESEARCH_BROWSER_TEST",
   "BROWSE_TEST_",
-  // The stress harness's hooks (vite.config.ts OPENCODE_BROWSER_TEST_HOOKS).
+  // The stress harness's hooks (vite.config.ts DEEP_RESEARCH_BROWSER_TEST_HOOKS).
   "__opencodeBrowserTest",
 ]
 const STORE_FILE_TYPES = /\.(js|css|html|json|png|svg)$/
@@ -213,10 +213,10 @@ export async function checkPackageInstall(tarball: string, version: string): Pro
     const cli = path.join(directory, "node_modules", PACKAGE_NAME, "dist", "cli.mjs")
     const port = await freePort()
     const env = {
-      ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("OPENCODE_BROWSER_"))),
-      OPENCODE_BROWSER_HOME: path.join(directory, "home"),
-      OPENCODE_BROWSER_PORT: String(port),
-      OPENCODE_BROWSER_UPDATE_CHECK: "0",
+      ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("DEEP_RESEARCH_BROWSER_"))),
+      DEEP_RESEARCH_BROWSER_HOME: path.join(directory, "home"),
+      DEEP_RESEARCH_BROWSER_PORT: String(port),
+      DEEP_RESEARCH_BROWSER_UPDATE_CHECK: "0",
       TMPDIR: directory,
     }
     const relay = Bun.spawn(["node", cli, "serve"], { cwd: directory, env, stdout: "ignore", stderr: "pipe" })

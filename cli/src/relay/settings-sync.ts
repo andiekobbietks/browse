@@ -39,10 +39,10 @@ export function createRelaySettingsSync(options: {
     const human = humanInputOverride()
     const autoUpdate = autoUpdateOverride()
     return {
-      ...(autoUpdate ? { autoUpdate: { variable: process.env.OPENCODE_BROWSER_AUTO_UPDATE !== undefined ? "OPENCODE_BROWSER_AUTO_UPDATE" : "OPENCODE_BROWSER_UPDATE_CHECK", value: autoUpdate } } : {}),
-      ...(agentWindow ? { window: { variable: "OPENCODE_BROWSER_AGENT_WINDOW", value: agentWindow } } : {}),
-      ...(ghostCursorEnv === undefined ? {} : { cursor: { variable: "OPENCODE_BROWSER_GHOST_CURSOR", value: ghostCursorEnv ? "always" : "off" } }),
-      ...(human === undefined ? {} : { humanInput: { variable: "OPENCODE_BROWSER_HUMAN_INPUT", value: human ? "on" : "off" } }),
+      ...(autoUpdate ? { autoUpdate: { variable: process.env.DEEP_RESEARCH_BROWSER_AUTO_UPDATE !== undefined ? "DEEP_RESEARCH_BROWSER_AUTO_UPDATE" : "DEEP_RESEARCH_BROWSER_UPDATE_CHECK", value: autoUpdate } } : {}),
+      ...(agentWindow ? { window: { variable: "DEEP_RESEARCH_BROWSER_AGENT_WINDOW", value: agentWindow } } : {}),
+      ...(ghostCursorEnv === undefined ? {} : { cursor: { variable: "DEEP_RESEARCH_BROWSER_GHOST_CURSOR", value: ghostCursorEnv ? "always" : "off" } }),
+      ...(human === undefined ? {} : { humanInput: { variable: "DEEP_RESEARCH_BROWSER_HUMAN_INPUT", value: human ? "on" : "off" } }),
     }
   }
 

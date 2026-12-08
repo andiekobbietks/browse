@@ -76,7 +76,7 @@ export async function installRemote(entry: string, tty: boolean) {
     } else log("✓ Opened the relay to other computers")
   } else log("✓ The relay is open to other computers")
   ensureRelay(entry)
-  const port = Number(process.env.OPENCODE_BROWSER_PORT) || 19988
+  const port = Number(process.env.DEEP_RESEARCH_BROWSER_PORT) || 19988
   const interfaces = networkInterfaces()
   const onTailnet = Object.values(interfaces)
     .flat()

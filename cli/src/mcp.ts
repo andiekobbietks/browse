@@ -56,14 +56,14 @@ The \`status\` tool reports relay and extension state. \`browse doctor\` (setup 
 
 /** The implicit session the MCP supervisor picked (mcp/supervisor.ts), when valid. */
 function shimSession(): string | undefined {
-  const value = process.env.OPENCODE_BROWSER_MCP_SESSION
+  const value = process.env.DEEP_RESEARCH_BROWSER_MCP_SESSION
   return value && /^mcp-[0-9a-f]{8}$/.test(value) ? value : undefined
 }
 
 const registerTools = Effect.gen(function* () {
   const server = yield* McpServer.McpServer
   const relay = yield* RelayClient.Service
-  const configuredSession = Option.getOrUndefined(yield* Config.option(Config.String("OPENCODE_BROWSER_SESSION")))
+  const configuredSession = Option.getOrUndefined(yield* Config.option(Config.String("DEEP_RESEARCH_BROWSER_SESSION")))
   // The session of calls that don't name their agent. Every server the MCP supervisor starts keeps the same one.
   const currentSession: CurrentSession = {
     id: configuredSession || shimSession() || `mcp-${crypto.randomUUID().slice(0, 8)}`,

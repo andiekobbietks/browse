@@ -54,7 +54,7 @@ test("a binary install's entry runs the executable itself, in OpenCode, other ag
     const binary = path.join(home, ".local", "bin", "browse")
     const opencode = path.join(home, "opencode.json")
     expect(configureMcp(opencode, binary)).toContain("added")
-    expect(parse(fs.readFileSync(opencode, "utf8")).mcp.servers.browse).toMatchObject({ command: [binary, "mcp"], environment: { OPENCODE_BROWSER_RUNTIME: "auto-update" } })
+    expect(parse(fs.readFileSync(opencode, "utf8")).mcp.servers.browse).toMatchObject({ command: [binary, "mcp"], environment: { DEEP_RESEARCH_BROWSER_RUNTIME: "auto-update" } })
     expect(configureMcp(opencode, binary, binary)).toContain("up to date")
     expect(removeMcp("browse", binary, opencode)).toBe(true)
 

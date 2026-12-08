@@ -229,7 +229,7 @@ is no `process`, `require`, `import()`, `eval`, `fs`, `os`,
 `page.request`, `context.request` and `browser.browserType()` are unavailable.
 Files go through `files` and Playwright file options, which accept absolute paths
 inside the execute file roots (the temp directory, `/tmp`, and directories in
-`OPENCODE_BROWSER_FILE_ROOTS`); raw CDP commands that name local files are
+`DEEP_RESEARCH_BROWSER_FILE_ROOTS`); raw CDP commands that name local files are
 checked the same way:
 
 ```js
@@ -386,7 +386,7 @@ only when the user asks to change how browse behaves: where tabs open (`window`)
 how they're grouped (`grouping`), when untouched agent tabs close (`idleMinutes`),
 the agent cursor (`cursor`), human-like input (`humanInput`) and handoff
 notifications (`handoffNotifications`). Tell the user what changed. Security
-switches (`OPENCODE_BROWSER_ALLOW_*`, `OPENCODE_BROWSER_UPDATE_CHECK`) are
+switches (`DEEP_RESEARCH_BROWSER_ALLOW_*`, `DEEP_RESEARCH_BROWSER_UPDATE_CHECK`) are
 environment-only and no tool changes them. Update behaviour is not available to
 the tool either: only the user changes it (`browse settings set autoUpdate=…`
 or the extension's options page), and `status` reports the current value.

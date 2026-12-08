@@ -9,11 +9,11 @@ import * as RelayClient from "../src/relay/client.ts"
 
 // The client reads the relay token from the data folder; keep it away from the real install.
 const home = fs.mkdtempSync(path.join(os.tmpdir(), "browse-relay-client-"))
-const previousHome = process.env.OPENCODE_BROWSER_HOME
-process.env.OPENCODE_BROWSER_HOME = home
+const previousHome = process.env.DEEP_RESEARCH_BROWSER_HOME
+process.env.DEEP_RESEARCH_BROWSER_HOME = home
 afterAll(() => {
-  if (previousHome === undefined) delete process.env.OPENCODE_BROWSER_HOME
-  else process.env.OPENCODE_BROWSER_HOME = previousHome
+  if (previousHome === undefined) delete process.env.DEEP_RESEARCH_BROWSER_HOME
+  else process.env.DEEP_RESEARCH_BROWSER_HOME = previousHome
   fs.rmSync(home, { recursive: true, force: true })
 })
 

@@ -15,7 +15,7 @@ import { entrySpawnCommand } from "../paths.ts"
 import { installedRuntime, installedVersion, type Runtime } from "../update/auto-update.ts"
 
 /** Set for the server a supervisor starts, so it serves instead of supervising again. */
-export const directEnvironmentVariable = "OPENCODE_BROWSER_MCP_DIRECT"
+export const directEnvironmentVariable = "DEEP_RESEARCH_BROWSER_MCP_DIRECT"
 
 type Message = { id?: unknown; method?: unknown; params?: unknown; result?: { capabilities?: { tools?: { listChanged?: unknown } } } }
 
@@ -54,14 +54,14 @@ export async function runBinaryMcp(args: readonly string[]) {
   // This supervisor's own replay id: a replay from another supervisor (an older shim above this one, which uses the
   // bare prefix) is a client request like any other, and its answer goes back up.
   const REPLAY = `opencode-browser-shim-initialize-${randomUUID()}`
-  const relayPort = Number(process.env.OPENCODE_BROWSER_PORT) || 19988
+  const relayPort = Number(process.env.DEEP_RESEARCH_BROWSER_PORT) || 19988
   const current = versionReader(runtime, installedVersion(runtime) ?? runtime.version)
   // A stable entry path, replaced in place by the installer.
   const command = () => runtime.entry
   // Every server this supervisor starts keeps one implicit session, and the relay watches this process (not the
   // server it replaces), so an update doesn't end the agent's session or close its tabs.
-  process.env.OPENCODE_BROWSER_MCP_SESSION ??= "mcp-" + Math.random().toString(16).slice(2, 10).padEnd(8, "0")
-  process.env.OPENCODE_BROWSER_CLIENT_PID = String(process.pid)
+  process.env.DEEP_RESEARCH_BROWSER_MCP_SESSION ??= "mcp-" + Math.random().toString(16).slice(2, 10).padEnd(8, "0")
+  process.env.DEEP_RESEARCH_BROWSER_CLIENT_PID = String(process.pid)
   let version = current()
   let child: ChildProcessByStdio<Writable, Readable, null>
   let initialize: Message | undefined
@@ -210,7 +210,7 @@ export async function runBinaryMcp(args: readonly string[]) {
 export function supervisesMcp(): boolean {
   // A supervisor names itself the client before starting its server. The shim older installs left in agents' configs
   // starts each runtime version this way, and supervising again under it would stack two supervisors on one server.
-  if (process.env.OPENCODE_BROWSER_CLIENT_PID === String(process.ppid)) return false
+  if (process.env.DEEP_RESEARCH_BROWSER_CLIENT_PID === String(process.ppid)) return false
   const runtime = installedRuntime()
   return !!runtime && runtime.kind !== "npx" && existsSync(runtime.entry)
 }

@@ -89,14 +89,14 @@ describe("updating reruns the installer", () => {
   test("a binary install runs the install script, which replaces the executable in place", async () => {
     const home = fakeHome()
     const runtime = runtimeAt(home, "0.0.1")
-    // OPENCODE_BROWSER_INSTALL_SCRIPT points the updater at this fake in place of the script baked into the binary: it
+    // DEEP_RESEARCH_BROWSER_INSTALL_SCRIPT points the updater at this fake in place of the script baked into the binary: it
     // replaces the executable and ignores the version arguments it is given.
     const installer = path.join(home, "install")
     fs.writeFileSync(installer, installerWriting("0.0.2"))
     const installed = await runInstaller({
       runtime,
       version: "0.0.2",
-      env: { ...process.env, HOME: home, OPENCODE_BROWSER_INSTALL_SCRIPT: installer },
+      env: { ...process.env, HOME: home, DEEP_RESEARCH_BROWSER_INSTALL_SCRIPT: installer },
     })
     expect(installed).toBe("0.0.2")
     expect(installedVersion(runtime)).toBe("0.0.2")
@@ -116,7 +116,7 @@ describe("updating reruns the installer", () => {
         fetches++
         return new Response(dev)
       }) as unknown as typeof fetch,
-      env: { ...process.env, HOME: home, OPENCODE_BROWSER_INSTALL_SCRIPT: "" },
+      env: { ...process.env, HOME: home, DEEP_RESEARCH_BROWSER_INSTALL_SCRIPT: "" },
     })
     expect(installed).toBe("0.0.2")
     expect(installedVersion(runtime)).toBe("0.0.2")
@@ -132,7 +132,7 @@ describe("updating reruns the installer", () => {
       runtime,
       version: "0.0.2",
       run: async () => ((ran = true), { status: 0, stdout: "", stderr: "" }),
-      env: { ...process.env, HOME: home, OPENCODE_BROWSER_INSTALL_SCRIPT: "" },
+      env: { ...process.env, HOME: home, DEEP_RESEARCH_BROWSER_INSTALL_SCRIPT: "" },
     })
     await expect(operation).rejects.toThrow("no installer to run")
     expect(ran).toBe(false)
@@ -149,7 +149,7 @@ describe("updating reruns the installer", () => {
       channel: "dev",
       installer: installerWriting("0.0.2"),
       run: async (command, args) => (calls.push([command, ...args]), { status: 0, stdout: "", stderr: "" }),
-      env: { ...process.env, HOME: home, OPENCODE_BROWSER_INSTALL_SCRIPT: "" },
+      env: { ...process.env, HOME: home, DEEP_RESEARCH_BROWSER_INSTALL_SCRIPT: "" },
     })
     expect(calls).toHaveLength(1)
     expect(calls[0]![0]).toBe("sh")
@@ -202,9 +202,9 @@ describe("the relay's updater", () => {
 
   test("a binary install reads its channel's release service manifest with the protocol's User-Agent and ETag", async () => {
     const home = fakeHome()
-    process.env.OPENCODE_BROWSER_HOME = home
-    const globals = globalThis as { __OPENCODE_BROWSER_TARGET__?: string }
-    globals.__OPENCODE_BROWSER_TARGET__ = "linux-x64"
+    process.env.DEEP_RESEARCH_BROWSER_HOME = home
+    const globals = globalThis as { __DEEP_RESEARCH_BROWSER_TARGET__?: string }
+    globals.__DEEP_RESEARCH_BROWSER_TARGET__ = "linux-x64"
     try {
       const runtime = runtimeAt(home, "0.0.1")
       updateState(() => ({}))
@@ -222,7 +222,7 @@ describe("the relay's updater", () => {
         isIdle: () => true,
         log: () => {},
         spawnChild: (args) => (spawned.push([...args]), 2 ** 22 + 12346),
-        env: { OPENCODE_BROWSER_AUTO_UPDATE: "notify" },
+        env: { DEEP_RESEARCH_BROWSER_AUTO_UPDATE: "notify" },
         fetch: fetcher,
         now: () => time,
       })
@@ -239,16 +239,16 @@ describe("the relay's updater", () => {
       expect(requests[1]!.headers.get("if-none-match")).toBe('"one"')
       expect(readState()).toMatchObject({ latest: "0.0.2", etag: '"one"' })
     } finally {
-      delete process.env.OPENCODE_BROWSER_HOME
-      delete globals.__OPENCODE_BROWSER_TARGET__
+      delete process.env.DEEP_RESEARCH_BROWSER_HOME
+      delete globals.__DEEP_RESEARCH_BROWSER_TARGET__
     }
   })
 
   test("checks at least hourly, and respects rollout and required before installing", async () => {
     const home = fakeHome()
-    process.env.OPENCODE_BROWSER_HOME = home
-    const globals = globalThis as { __OPENCODE_BROWSER_TARGET__?: string }
-    globals.__OPENCODE_BROWSER_TARGET__ = "linux-x64"
+    process.env.DEEP_RESEARCH_BROWSER_HOME = home
+    const globals = globalThis as { __DEEP_RESEARCH_BROWSER_TARGET__?: string }
+    globals.__DEEP_RESEARCH_BROWSER_TARGET__ = "linux-x64"
     try {
       const runtime = runtimeAt(home, "0.0.1")
       updateState(() => ({ checkedAt: 1_000_000 }))
@@ -299,14 +299,14 @@ describe("the relay's updater", () => {
       await required.tick()
       expect(spawned).toEqual([["self-update", "0.0.3", "--channel", "latest"]])
     } finally {
-      delete process.env.OPENCODE_BROWSER_HOME
-      delete globals.__OPENCODE_BROWSER_TARGET__
+      delete process.env.DEEP_RESEARCH_BROWSER_HOME
+      delete globals.__DEEP_RESEARCH_BROWSER_TARGET__
     }
   })
 
   test("keeps the stable executable matching the busy relay and installs and switches only when idle", async () => {
     const home = fakeHome()
-    process.env.OPENCODE_BROWSER_HOME = home
+    process.env.DEEP_RESEARCH_BROWSER_HOME = home
     try {
       const runtime = runtimeAt(home, "0.0.1")
       updateState(() => ({ checkedAt: Date.now(), latest: "0.0.2" }))
@@ -342,7 +342,7 @@ describe("the relay's updater", () => {
       await updater.tick()
       expect(spawned[1]).toEqual(["runtime-switch", "0.0.2"])
     } finally {
-      delete process.env.OPENCODE_BROWSER_HOME
+      delete process.env.DEEP_RESEARCH_BROWSER_HOME
     }
   })
 })
@@ -350,7 +350,7 @@ describe("the relay's updater", () => {
 describe("status", () => {
   test("says how each install updates", () => {
     const home = fakeHome()
-    process.env.OPENCODE_BROWSER_HOME = home
+    process.env.DEEP_RESEARCH_BROWSER_HOME = home
     try {
       const runtime = runtimeAt(home, "0.0.1")
       updateState(() => ({ checkedAt: Date.now(), latest: "0.0.2" }))
@@ -360,7 +360,7 @@ describe("status", () => {
       expect(describeAutoUpdate(status)).toContain("0.0.2 available")
       expect(describeAutoUpdate(autoUpdateStatus({ runtime: { ...runtime, kind: "npx" }, env: {} }))).toContain("npx resolves")
     } finally {
-      delete process.env.OPENCODE_BROWSER_HOME
+      delete process.env.DEEP_RESEARCH_BROWSER_HOME
     }
   })
 })

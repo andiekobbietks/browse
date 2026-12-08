@@ -105,7 +105,7 @@ const makeRelay = Effect.fnUntraced(function* (options: {
   const browsers = new BrowserLinks()
   const { sendToExtension, sendExtensionBestEffort, sendToEveryBrowser, sendToEach, cleanupTabs } = createExtensionCommands({ browsers, registry, onTabGone: forgetMissingTab })
 
-  const debugEnabled = yield* Config.Boolean("OPENCODE_BROWSER_DEBUG").pipe(Config.withDefault(false))
+  const debugEnabled = yield* Config.Boolean("DEEP_RESEARCH_BROWSER_DEBUG").pipe(Config.withDefault(false))
   const debugLog = debugEnabled ? (line: string) => console.error(`[bc ${new Date().toISOString().slice(11, 23)}] ${line}`) : undefined
   const contextDebugLog = debugLog ? (line: string) => debugLog(`[bc:ctx] ${line}`) : undefined
 
@@ -164,9 +164,9 @@ const makeRelay = Effect.fnUntraced(function* (options: {
   })
   const isTabRecorded = (tabId: number) => recordingRelay.isRecordingTab(tabId) || flightRecorder.isActiveTab(tabId)
 
-  const ghostCursorEnv = Option.getOrUndefined(yield* Config.option(Config.Boolean("OPENCODE_BROWSER_GHOST_CURSOR")))
+  const ghostCursorEnv = Option.getOrUndefined(yield* Config.option(Config.Boolean("DEEP_RESEARCH_BROWSER_GHOST_CURSOR")))
   const ghostCursorAlways = (tabId: number) => ghostCursorEnv ?? browsers.browserTab(tabId)?.link.cursor ?? false
-  const agentWindowSetting = Option.getOrUndefined(yield* Config.option(Config.String("OPENCODE_BROWSER_AGENT_WINDOW")))?.trim().toLowerCase()
+  const agentWindowSetting = Option.getOrUndefined(yield* Config.option(Config.String("DEEP_RESEARCH_BROWSER_AGENT_WINDOW")))?.trim().toLowerCase()
   const agentWindow = agentWindowSetting === "current" || agentWindowSetting === "separate" ? agentWindowSetting : undefined
   const ghostCursor = new GhostCursorTabs({
     send: sendDebuggerCommand,
@@ -243,9 +243,9 @@ const makeRelay = Effect.fnUntraced(function* (options: {
     cdpClientCount: () => cdpClients.size,
   })
 
-  const executeTimeoutMs = yield* Config.Int("OPENCODE_BROWSER_EXECUTE_TIMEOUT_MS").pipe(Config.withDefault(defaultExecuteTimeoutMs))
-  const keepaliveIntervalMs = yield* Config.Int("OPENCODE_BROWSER_KEEPALIVE_MS").pipe(Config.withDefault(20_000))
-  const idleTabTtlMs = yield* Config.Int("OPENCODE_BROWSER_IDLE_TAB_TTL_MS").pipe(Config.withDefault(15 * 60_000))
+  const executeTimeoutMs = yield* Config.Int("DEEP_RESEARCH_BROWSER_EXECUTE_TIMEOUT_MS").pipe(Config.withDefault(defaultExecuteTimeoutMs))
+  const keepaliveIntervalMs = yield* Config.Int("DEEP_RESEARCH_BROWSER_KEEPALIVE_MS").pipe(Config.withDefault(20_000))
+  const idleTabTtlMs = yield* Config.Int("DEEP_RESEARCH_BROWSER_IDLE_TAB_TTL_MS").pipe(Config.withDefault(15 * 60_000))
   const journalBaseDir = defaultJournalBaseDir()
 
   // The sandbox wiring stays here: it closes over `sessions` itself and over `navigationGuard`, declared below.
@@ -353,7 +353,7 @@ const makeRelay = Effect.fnUntraced(function* (options: {
   }
 
   // An attach command may run on an existing tab that is still loading, so it gets more time than the reconnect inventory.
-  const attachTimeoutMs = yield* Config.Int("OPENCODE_BROWSER_ATTACH_TIMEOUT_MS").pipe(Config.withDefault(10_000))
+  const attachTimeoutMs = yield* Config.Int("DEEP_RESEARCH_BROWSER_ATTACH_TIMEOUT_MS").pipe(Config.withDefault(10_000))
 
   const rootLifecycle = yield* RootTargetLifecycle.make({
     registry,
@@ -388,10 +388,10 @@ const makeRelay = Effect.fnUntraced(function* (options: {
     sendExtensionBestEffort,
   })
 
-  const managed = yield* Config.Boolean("OPENCODE_BROWSER_MANAGED_RELAY").pipe(Config.withDefault(false))
-  const restartTimeoutMs = yield* Config.Int("OPENCODE_BROWSER_RESTART_TIMEOUT_MS").pipe(Config.withDefault(10_000))
-  const clientGoneGraceMs = yield* Config.Int("OPENCODE_BROWSER_CLIENT_GONE_GRACE_MS").pipe(Config.withDefault(60_000))
-  const restartRequestId = yield* Config.option(Config.String("OPENCODE_BROWSER_RESTART_REQUEST_ID"))
+  const managed = yield* Config.Boolean("DEEP_RESEARCH_BROWSER_MANAGED_RELAY").pipe(Config.withDefault(false))
+  const restartTimeoutMs = yield* Config.Int("DEEP_RESEARCH_BROWSER_RESTART_TIMEOUT_MS").pipe(Config.withDefault(10_000))
+  const clientGoneGraceMs = yield* Config.Int("DEEP_RESEARCH_BROWSER_CLIENT_GONE_GRACE_MS").pipe(Config.withDefault(60_000))
+  const restartRequestId = yield* Config.option(Config.String("DEEP_RESEARCH_BROWSER_RESTART_REQUEST_ID"))
   const lifecycleLogPath = path.join(stateRoot(), "relays", String(port), "lifecycle.jsonl")
   const audit = (event: RelayLifecycleEvent) => Effect.try(() => appendRelayLifecycleEvent(lifecycleLogPath, event))
 

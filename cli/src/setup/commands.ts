@@ -56,7 +56,7 @@ export type ExtensionStatus = {
   protocolVersion?: number | null
 }
 
-export const relayBase = () => `http://127.0.0.1:${Number(process.env.OPENCODE_BROWSER_PORT) || 19988}`
+export const relayBase = () => `http://127.0.0.1:${Number(process.env.DEEP_RESEARCH_BROWSER_PORT) || 19988}`
 
 /** The relay token header; the relay rejects every API request without it. */
 const relayHeaders = (): Record<string, string> => {

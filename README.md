@@ -52,7 +52,7 @@ with the browse version it's running (not one downloaded at update time), which 
 replaces `~/.local/bin/browse`; an npm install runs `npm install -g @opencode/browse@<version>`. It restarts the relay
 when no agent is using the browser, without changing opencode's config. Running MCP servers swap to the new build
 between tool calls. Choose *Only tell me* or *Don't check* under **Updates** on the extension's
-settings page (or `settings set autoUpdate=notify`, or `OPENCODE_BROWSER_AUTO_UPDATE=off`). Agents can read the current
+settings page (or `settings set autoUpdate=notify`, or `DEEP_RESEARCH_BROWSER_AUTO_UPDATE=off`). Agents can read the current
 value from `status`, but the MCP `settings` tool can't read or change update behaviour; it stays with you. `browse
 update` updates now; to go back, rerun the installer with `--channel <channel>` (binary installs follow the channel) or
 `--version <version>` / `npm install -g @opencode/browse@<version>` (both from npm). The Chrome Web Store updates the
@@ -90,7 +90,7 @@ This needs [Bun](https://bun.sh) as well. A checkout never updates itself: run `
 only, and never over local changes), rebuilds, and requests an extension reload. If the old extension cannot accept
 the request, **reload browse on your browser's extensions page (↻)**. The manual equivalent of `update` is
 `git pull && bun run setup`. When there's an update, `status`, `doctor`, the extension's settings page and the agent (once
-per session) say so; browse checks the clone's remote at most every six hours. Set `OPENCODE_BROWSER_UPDATE_CHECK=0` to
+per session) say so; browse checks the clone's remote at most every six hours. Set `DEEP_RESEARCH_BROWSER_UPDATE_CHECK=0` to
 turn the check off.
 
 ### Other MCP clients
@@ -260,7 +260,7 @@ The agent talks to the `browse` MCP server over stdio. The server hands each com
   emulation overrides. The extension adds nothing to pages you browse; in agent tabs it adds nothing to the DOM except
   the handoff card while a handoff waits (and the ghost cursor when asked for). Both live in a closed shadow root on an
   anonymous element, drawn from an isolated world. Input moves like a person: curved mouse paths, paced typing,
-  gliding scroll (turn *Human-like input* off on the options page, or `OPENCODE_BROWSER_HUMAN_INPUT=0`, for full speed). This makes an agent hard to spot, not impossible: the
+  gliding scroll (turn *Human-like input* off on the options page, or `DEEP_RESEARCH_BROWSER_HUMAN_INPUT=0`, for full speed). This makes an agent hard to spot, not impossible: the
   browser shows its "started debugging" bar while the debugger is attached, focus emulation keeps background agent tabs
   "visible", the card and cursor elements exist while shown, and `fillInput`'s fallback dispatches synthetic events
   (it warns when it does).
@@ -288,14 +288,14 @@ may try to steer it, and that other programs on your computer may try to use the
   (HMAC over fresh nonces) before the extension obeys anything, so a program that grabs the port first can't drive
   your browser. `pair --list` shows paired browsers and when each was last seen; `pair --revoke <browser>` deletes a
   browser's key and disconnects it. The relay accepts only the two published extension IDs (plus any listed in
-  `OPENCODE_BROWSER_EXTENSION_ORIGINS`). Browsers paired by an earlier version with its shared code switch to a key of
+  `DEEP_RESEARCH_BROWSER_EXTENSION_ORIGINS`). Browsers paired by an earlier version with its shared code switch to a key of
   their own the next time they connect; `pair --revoke legacy` retires that code once they all have.
 - **Restricted `execute`.** Agent code runs in a restricted JavaScript realm on the relay: it withholds Node
   APIs (`process`, `require`, `import()`, `fs`, network modules, Node fetch), limits files to the file roots, checks
   the file paths in the raw CDP commands that take them, and stops synchronous code after about 2 seconds. It shares
   the relay's process, so it is not a security boundary:
   treat code an agent runs as code running as you. The relay starts with an allowlisted environment (the basics plus
-  `OPENCODE_BROWSER_*`, proxy variables and CA certificate paths), so your API keys aren't in it.
+  `DEEP_RESEARCH_BROWSER_*`, proxy variables and CA certificate paths), so your API keys aren't in it.
 - **CDP guardrails.** Cookie reads return only cookies for the session's own pages; cookie writes are limited to
   those hosts. Clearing cookies, cache or site data, and closing the browser, are always refused. `page.bringToFront()`
   is refused so agents can't raise windows over your work.
@@ -317,7 +317,7 @@ may try to steer it, and that other programs on your computer may try to use the
   when you can. `secrets list` and `secrets remove` manage them.
 - **Bot challenges.** After a navigation, execute reports Cloudflare, Akamai, DataDome, PerimeterX, Imperva, AWS WAF,
   captcha walls and "access denied" pages in `aftermath.challenge`. It waits up to 15 s
-  (`OPENCODE_BROWSER_CHALLENGE_WAIT_MS`) for checks the browser clears by itself, and tells the agent to hand
+  (`DEEP_RESEARCH_BROWSER_CHALLENGE_WAIT_MS`) for checks the browser clears by itself, and tells the agent to hand
   interactive ones to you. It never solves them.
 - **Your tabs stay yours.** Agents use only tabs they opened or you lent them. The toolbar button always takes a tab
   back; only a real click on the card or the toolbar button finishes a handoff, so a page can't fake it.
@@ -330,19 +330,19 @@ may try to steer it, and that other programs on your computer may try to use the
   variables (API keys included) don't.
 
 Escape hatches. Set them in the environment you start opencode (or your MCP client) from; the relay inherits
-`OPENCODE_BROWSER_*` variables. Run `node cli/dist/cli.mjs relay restart` after changing them:
+`DEEP_RESEARCH_BROWSER_*` variables. Run `node cli/dist/cli.mjs relay restart` after changing them:
 
 | Variable | Effect |
 | --- | --- |
-| `OPENCODE_BROWSER_ALLOW_NODE=1` | Run `execute` code with full Node access (`process`, `fs`, `import()`, any file path) |
-| `OPENCODE_BROWSER_ALLOW_ALL_COOKIES=1` | Let sessions read and write every cookie in the profile |
-| `OPENCODE_BROWSER_ALLOW_FOREGROUND=1` | Allow `page.bringToFront()` |
-| `OPENCODE_BROWSER_AGENT_WINDOW=separate` | Open agent tabs in a separate window (`current`: in the user's window), overriding the options page's *Where agents open their tabs* |
-| `OPENCODE_BROWSER_EXECUTE_SLICE_MS=2000` | Longest `execute` JavaScript may run without yielding before it is stopped (50 to 60000; every session waits meanwhile) |
-| `OPENCODE_BROWSER_GHOST_CURSOR=1` | Show the agent cursor on every agent tab outside recordings (pages can see it); `0` keeps it off. Overrides the options page's *Agent cursor* |
-| `OPENCODE_BROWSER_AUTO_UPDATE=notify` | Installs: only show new versions (`off`: don't check; `on`: install them when idle, the default). Overrides the status page's *Updates* |
-| `OPENCODE_BROWSER_HUMAN_INPUT=0` | Send input at full speed instead of human-like paths and pacing; `1` keeps them on. Overrides the options page's *Human-like input* |
-| `OPENCODE_BROWSER_CHALLENGE_WAIT_MS=15000` | How long `execute` waits for a bot check the browser clears by itself (0 to 60000; 0 reports it without waiting) |
+| `DEEP_RESEARCH_BROWSER_ALLOW_NODE=1` | Run `execute` code with full Node access (`process`, `fs`, `import()`, any file path) |
+| `DEEP_RESEARCH_BROWSER_ALLOW_ALL_COOKIES=1` | Let sessions read and write every cookie in the profile |
+| `DEEP_RESEARCH_BROWSER_ALLOW_FOREGROUND=1` | Allow `page.bringToFront()` |
+| `DEEP_RESEARCH_BROWSER_AGENT_WINDOW=separate` | Open agent tabs in a separate window (`current`: in the user's window), overriding the options page's *Where agents open their tabs* |
+| `DEEP_RESEARCH_BROWSER_EXECUTE_SLICE_MS=2000` | Longest `execute` JavaScript may run without yielding before it is stopped (50 to 60000; every session waits meanwhile) |
+| `DEEP_RESEARCH_BROWSER_GHOST_CURSOR=1` | Show the agent cursor on every agent tab outside recordings (pages can see it); `0` keeps it off. Overrides the options page's *Agent cursor* |
+| `DEEP_RESEARCH_BROWSER_AUTO_UPDATE=notify` | Installs: only show new versions (`off`: don't check; `on`: install them when idle, the default). Overrides the status page's *Updates* |
+| `DEEP_RESEARCH_BROWSER_HUMAN_INPUT=0` | Send input at full speed instead of human-like paths and pacing; `1` keeps them on. Overrides the options page's *Human-like input* |
+| `DEEP_RESEARCH_BROWSER_CHALLENGE_WAIT_MS=15000` | How long `execute` waits for a bot check the browser clears by itself (0 to 60000; 0 reports it without waiting) |
 
 ## Troubleshooting
 

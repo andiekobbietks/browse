@@ -18,7 +18,7 @@ afterAll(() => {
 })
 
 // The agent's MCP server inherits none of a supervisor's settings from whoever runs the tests.
-const clean = { OPENCODE_BROWSER_CLIENT_PID: undefined, OPENCODE_BROWSER_MCP_DIRECT: undefined, OPENCODE_BROWSER_MCP_SESSION: undefined }
+const clean = { DEEP_RESEARCH_BROWSER_CLIENT_PID: undefined, DEEP_RESEARCH_BROWSER_MCP_DIRECT: undefined, DEEP_RESEARCH_BROWSER_MCP_SESSION: undefined }
 const initialize = { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "test", version: "0" } }
 
 /** Writes the package at `root` as npm lays it out, and returns its CLI bundle. */
@@ -50,8 +50,8 @@ describe("MCP supervisor", () => {
     const install = (version: string) => {
       const next = `${binary}.next`
       fs.writeFileSync(next, `#!/usr/bin/env bun
-globalThis.__OPENCODE_BROWSER_COMPILED__ = true
-globalThis.__OPENCODE_BROWSER_VERSION__ = "${version}"
+globalThis.__DEEP_RESEARCH_BROWSER_COMPILED__ = true
+globalThis.__DEEP_RESEARCH_BROWSER_VERSION__ = "${version}"
 await import(${JSON.stringify(path.join(import.meta.dir, "../src/main.ts"))})
 `, { mode: 0o755 })
       fs.utimesSync(next, 499162500, 499162500)

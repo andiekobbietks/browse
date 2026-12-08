@@ -45,7 +45,7 @@ describe("binary auto-update", () => {
       fs.chmodSync(version === versions[0] ? binary : staged, 0o755)
     }
     const port = await RelayHarness.freePort()
-    const env = { ...process.env, HOME: home, OPENCODE_BROWSER_HOME: home, OPENCODE_BROWSER_PORT: String(port), OPENCODE_BROWSER_MANAGED_RELAY: "1", OPENCODE_BROWSER_UPDATE_CHECK: "0" }
+    const env = { ...process.env, HOME: home, DEEP_RESEARCH_BROWSER_HOME: home, DEEP_RESEARCH_BROWSER_PORT: String(port), DEEP_RESEARCH_BROWSER_MANAGED_RELAY: "1", DEEP_RESEARCH_BROWSER_UPDATE_CHECK: "0" }
     const relay = spawn(binary, ["serve"], { env, stdio: "ignore" })
     const relayVersion = () => fetch(`http://127.0.0.1:${port}/version`).then(r => r.json() as Promise<{ version: string; pid: number }>)
     const mcp = server([binary], port)

@@ -9,10 +9,10 @@ import * as RelayLifecycle from "../relay/lifecycle.ts"
 import type { RecordingQuality } from "../relay/schema.ts"
 import * as SessionStore from "../session-manager/store.ts"
 
-export const sessionIdConfig = Config.option(Config.String("OPENCODE_BROWSER_SESSION"))
+export const sessionIdConfig = Config.option(Config.String("DEEP_RESEARCH_BROWSER_SESSION"))
 export const agentSessionIdConfig = Config.option(Config.String("OPENCODE_SESSION_ID"))
-export const targetUrlConfig = Config.option(Config.String("OPENCODE_BROWSER_TARGET_URL"))
-export const targetIndexConfig = Config.option(Config.Int("OPENCODE_BROWSER_TARGET_INDEX"))
+export const targetUrlConfig = Config.option(Config.String("DEEP_RESEARCH_BROWSER_TARGET_URL"))
+export const targetIndexConfig = Config.option(Config.Int("DEEP_RESEARCH_BROWSER_TARGET_INDEX"))
 export const encodedCliOperandsMarker = "bc-cli-operands:v1"
 export const encodedCliOperandPrefix = "bc-cli-operand:"
 export const jsonFlag = Flag.Boolean("json").pipe(

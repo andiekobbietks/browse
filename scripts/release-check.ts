@@ -3,7 +3,7 @@
 // 1. the version is one release version everywhere: cli/package.json, package.json, public/manifest.json (and the tag)
 // 2. the extension zip (scripts/package.ts): release/browse-extension-<version>.zip, the store build (stable) or the
 //    release service's unpacked build (dev); then release/opencode-browse-<version>.tgz
-//    (npm pack of a fresh cli/ build, with the store item ID from OPENCODE_BROWSER_STORE_ID baked in, and for a dev
+//    (npm pack of a fresh cli/ build, with the store item ID from DEEP_RESEARCH_BROWSER_STORE_ID baked in, and for a dev
 //    build the dev zip's sha256)
 // 3. scripts/check-artifacts.ts on both, an npm install of the tarball that starts its relay, then release/SHA256SUMS
 import { $ } from "bun"
@@ -56,19 +56,19 @@ if (import.meta.main) {
   // Stable npm installs get the extension only from the store item, so a package that doesn't know it can't install one.
   // CI refuses a stable release without it. Dev installs load the dev zip unpacked, so dev builds don't need it.
   const dev = parseReleaseVersion(version).channel === "dev"
-  if (values.tag && !dev && !process.env.OPENCODE_BROWSER_STORE_ID?.trim()) {
-    const message = "OPENCODE_BROWSER_STORE_ID (the CWS_ITEM_ID repository variable) is not set; this package won't know its store item, so npm installs of it can't get the extension"
+  if (values.tag && !dev && !process.env.DEEP_RESEARCH_BROWSER_STORE_ID?.trim()) {
+    const message = "DEEP_RESEARCH_BROWSER_STORE_ID (the CWS_ITEM_ID repository variable) is not set; this package won't know its store item, so npm installs of it can't get the extension"
     if (process.env.GITHUB_ACTIONS) fail([message])
     console.warn(`! ${message}`)
   }
 
   // The stress harness's hooks must never be built into a release (vite.config.ts).
-  if (process.env.OPENCODE_BROWSER_TEST_HOOKS === "1") fail(["OPENCODE_BROWSER_TEST_HOOKS=1 is set; unset it, test hooks never ship"])
+  if (process.env.DEEP_RESEARCH_BROWSER_TEST_HOOKS === "1") fail(["DEEP_RESEARCH_BROWSER_TEST_HOOKS=1 is set; unset it, test hooks never ship"])
   await rm(release, { recursive: true, force: true })
   const zip = (await $`bun scripts/package.ts`.cwd(root).text()).trim().split("\n").pop()!
   // A dev CLI carries its extension zip's sha256 (cli/build.ts), so it fetches exactly this zip from the release service.
-  const { OPENCODE_BROWSER_EXTENSION_ZIP: _zip, ...env } = process.env
-  await $`bun build.ts`.cwd(path.join(root, "cli")).env(dev ? { ...env, OPENCODE_BROWSER_EXTENSION_ZIP: zip } : env)
+  const { DEEP_RESEARCH_BROWSER_EXTENSION_ZIP: _zip, ...env } = process.env
+  await $`bun build.ts`.cwd(path.join(root, "cli")).env(dev ? { ...env, DEEP_RESEARCH_BROWSER_EXTENSION_ZIP: zip } : env)
   const packed = JSON.parse(await $`npm pack --json --pack-destination ${release}`.cwd(path.join(root, "cli")).text()) as { filename: string }[]
   const tarball = path.join(release, packed[0]!.filename.replace(/^@/, "").replace("/", "-"))
   if (!existsSync(tarball)) fail([`npm pack didn't write ${tarball}`])
